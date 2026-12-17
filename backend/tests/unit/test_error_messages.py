@@ -28,12 +28,12 @@ def test_deprecated_actualized_at_is_not_read_or_written() -> None:
     """
     root = Path(__file__).resolve().parents[2] / "app"
     mentions = [
-        f"{path.relative_to(root)}:{number}"
+        (path.relative_to(root).as_posix(), line.strip())
         for path in sorted(root.rglob("*.py"))
-        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1)
+        for line in path.read_text(encoding="utf-8").splitlines()
         if "actualized_at" in line
     ]
 
-    assert mentions == ["models/imports.py:226"], (
-        "колонку читают или пишут помимо объявления модели: " + ", ".join(mentions)
-    )
+    assert mentions == [
+        ("models/imports.py", "actualized_at: Mapped[date | None] = mapped_column(Date)")
+    ], "Единственное допустимое упоминание поля — его объявление в модели"

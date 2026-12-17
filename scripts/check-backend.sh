@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")/../backend"
 export APP_ENV=test
 case "${1:-}" in
-  --unit) set -- --ignore=tests/integration ;;
+  --unit) export DATABASE_URL="postgresql+psycopg://localhost:1/nova_test"; set -- --ignore=tests/integration ;;
   "") : "${DATABASE_URL:?Specify a separate disposable PostgreSQL database ending in _test}" ;;
   *) echo 'Usage: scripts/check-backend.sh [--unit]' >&2; exit 2 ;;
 esac

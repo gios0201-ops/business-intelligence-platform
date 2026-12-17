@@ -1,0 +1,198 @@
+--- a/index.html
++++ b/index.html
+@@ -5,7 +5,9 @@
+     <link rel="icon" href="/brand/nova.svg" />
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>Nova BI</title>
++    <meta name="robots" content="noindex, nofollow" />
++    <meta name="description" content="План и факт, движение денег, расходы и лимиты Nova Industries. Интерактивная демоверсия на вымышленных данных." />
++    <title>Nova BI · Финансовый обзор</title>
+   </head>
+   <body>
+     <div id="root"></div>
+--- a/src/components/dashboard/DashboardHeader.tsx
++++ b/src/components/dashboard/DashboardHeader.tsx
+@@ -1,13 +1,10 @@
+-import { Button, Flex, Grid, Select, Spin, Typography, theme } from 'antd';
+-import { useMemo } from 'react';
++import { Button, Flex, Grid, Spin, Typography, theme } from 'antd';
+ 
+ import type { DashboardPeriod } from '../../api/dashboard';
+ import type { PlanFact } from '../../api/types';
+ import { useDashboardExport, type DashboardExporter } from '../../hooks/useDashboardExport';
+ import { APP_MAX_WIDTH, BRAND } from '../../theme';
+-import { hasDimensionFilter } from '../../utils/periods';
+ import { PeriodPicker } from '../periods/PeriodPicker';
+-import { categoryForGroup, dimensionCatalog } from './dimensions';
+ 
+ interface DashboardHeaderProps {
+   period: DashboardPeriod;
+@@ -26,15 +23,11 @@
+   years,
+   refreshing,
+   onChange,
+-  planFact,
+   exporter,
+ }: DashboardHeaderProps) {
+   const { token } = theme.useToken();
+   const screens = Grid.useBreakpoint();
+   const horizontalPadding = screens.md ? token.paddingLG : token.paddingSM;
+-  const group = period.group ?? null;
+-  const category = period.category ?? null;
+-  const catalog = useMemo(() => dimensionCatalog(planFact, group), [planFact, group]);
+   const { exporting, download } = useDashboardExport(period, exporter);
+ 
+   const select = (next: Partial<DashboardPeriod>) => onChange({ ...period, ...next });
+@@ -60,7 +53,7 @@
+       >
+         <Flex align="center" gap="small">
+           <Typography.Title level={4} style={{ margin: 0 }}>
+-            Dashboard
++            Финансовый обзор
+           </Typography.Title>
+           {refreshing && <Spin size="small" aria-label="Обновление данных" />}
+         </Flex>
+@@ -71,49 +64,8 @@
+             idPrefix="dashboard"
+             onChange={select}
+           />
+-          <Flex align="center" gap="small">
+-            <label htmlFor="dashboard-group" style={{ color: token.colorTextSecondary }}>
+-              Группа
+-            </label>
+-            <Select
+-              id="dashboard-group"
+-              size="large"
+-              allowClear
+-              placeholder="Все группы"
+-              value={group}
+-              style={{ width: 200 }}
+-              options={catalog.groups}
+-              onChange={(next: string | undefined) => {
+-                const nextGroup = next ?? null;
+-                select({
+-                  group: nextGroup,
+-                  category: categoryForGroup(catalog, nextGroup, category),
+-                });
+-              }}
+-            />
+-          </Flex>
+-          <Flex align="center" gap="small">
+-            <label htmlFor="dashboard-category" style={{ color: token.colorTextSecondary }}>
+-              Статья
+-            </label>
+-            <Select
+-              id="dashboard-category"
+-              size="large"
+-              allowClear
+-              placeholder="Все статьи"
+-              value={category}
+-              style={{ width: 220 }}
+-              options={catalog.categories}
+-              onChange={(next: string | undefined) => select({ category: next ?? null })}
+-            />
+-          </Flex>
+-          {hasDimensionFilter(period) && (
+-            <Button type="link" onClick={() => select({ group: null, category: null })}>
+-              Сбросить фильтры
+-            </Button>
+-          )}
+-          <Button onClick={download} loading={exporting}>
+-            Экспорт
++          <Button type="primary" size="large" onClick={download} loading={exporting}>
++            Скачать Excel
+           </Button>
+         </Flex>
+       </Flex>
+--- a/src/components/dashboard/LimitsPanel.tsx
++++ b/src/components/dashboard/LimitsPanel.tsx
+@@ -3,7 +3,7 @@
+ 
+ import { fetchLimits, type LimitsFetcher } from '../../api/limits';
+ import type { Limits, LimitsReport } from '../../api/types';
+-import { ROUTES } from '../../app/returnPath';
++const ROUTES={limits:'/limits'};
+ import { useAccessError } from '../../auth/useAccessError';
+ import { useApiResource } from '../../hooks/useApiResource';
+ import { BRAND } from '../../theme';
+--- a/src/hooks/useDashboardPeriod.ts
++++ b/src/hooks/useDashboardPeriod.ts
+@@ -27,7 +27,7 @@
+   const location = useLocation();
+   const navigate = useNavigate();
+   const parsed = useMemo(
+-    () => (available ? parseDashboardQuery(location.search, available) : null),
++    () => (available ? parseDashboardQuery('?' + new URLSearchParams(Array.from(new URLSearchParams(location.search)).filter(([key]) => ['year','quarter','month'].includes(key))).toString(), available) : null),
+     [location.search, available],
+   );
+   const expectedSearch = parsed ? buildDashboardQuery(parsed.period) : null;
+--- a/src/pages/DashboardPage.tsx
++++ b/src/pages/DashboardPage.tsx
+@@ -34,7 +34,7 @@
+ import { useDashboard } from '../hooks/useDashboard';
+ import { useApiResource } from '../hooks/useApiResource';
+ import { useDashboardPeriod } from '../hooks/useDashboardPeriod';
+-import { dashboardYears, type ComparisonTarget, withComparison } from '../utils/periods';
++import { dashboardYears } from '../utils/periods';
+ import type { DashboardExporter } from '../hooks/useDashboardExport';
+ import { CHART_COLORS } from '../components/charts/palette';
+ import { APP_MAX_WIDTH } from '../theme';
+@@ -125,17 +125,6 @@
+       setCatalog(data.plan_fact);
+     }
+   }, [data]);
+-
+-  // Выбор базы сравнения — часть адреса: перезагрузка и ссылка сохраняют его.
+-  const compareWith = (target: ComparisonTarget | null) =>
+-    period &&
+-    setPeriod(
+-      withComparison(period, {
+-        compareYear: target?.year ?? null,
+-        compareMonth: target?.month ?? null,
+-        compareQuarter: target?.quarter ?? null,
+-      }),
+-    );
+ 
+   const openRow = (row: PlanFactRow) =>
+     setTarget({ group: row.groupCode, category: row.categoryCode, title: row.name });
+@@ -180,7 +169,7 @@
+         node: (
+           <PeriodComparisonPanel
+             comparison={comparison}
+-            onCompare={compareWith}
++
+             catalog={periods.data}
+           />
+         ),
+--- a/src/pages/ReferencePage.tsx
++++ b/src/pages/ReferencePage.tsx
+@@ -355,7 +355,7 @@
+             }}
+           >
+             <Typography.Title level={4} style={{ margin: 0 }}>
+-              Справка
++              Доходы и расходы
+             </Typography.Title>
+             <Flex className="bi-reference-controls" wrap gap="middle" align="center">
+               <PeriodPicker
+@@ -368,7 +368,7 @@
+                 onClick={download}
+                 loading={exporting}
+                 disabled={data === null}
+-                aria-label="Скачать Excel со Справкой за выбранный период"
++                aria-label="Скачать Excel за выбранный период"
+               >
+                 Скачать Excel
+               </Button>
+--- a/src/utils/periods.ts
++++ b/src/utils/periods.ts
+@@ -157,7 +157,7 @@
+ export const PERIOD_MODE_OPTIONS: readonly { label: string; value: PeriodMode }[] = [
+   { label: 'Месяц', value: 'MONTH' },
+   { label: 'Квартал', value: 'QUARTER' },
+-  { label: 'Диапазон', value: 'RANGE' },
++
+   { label: 'Весь год', value: 'YTD' },
+ ];
+ 

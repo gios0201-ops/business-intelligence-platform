@@ -50,6 +50,19 @@ python scripts/smoke_demo.py
 
 ## Архитектура и проверка
 
+```mermaid
+flowchart LR
+  UI["Интерфейс React"] --> API["FastAPI"]
+  API --> DB[("PostgreSQL")]
+  API --> X["Выгрузка Excel"]
+  SEED["Генератор демоданных"] --> TEMP[("Временная БД")]
+  TEMP --> EXPORT["Расчёт отчётов"]
+  EXPORT --> GUEST["Гостевой сайт"]
+```
+
+[Сборка гостевого сайта](showcase/README.md) · [Проверки CI](.github/workflows/ci.yml) · [История версий](CHANGELOG.md)
+
+
 | Компонент | Назначение |
 | --- | --- |
 | [React, TypeScript, Ant Design, ECharts](frontend/src) | Дашборды, графики, проверка загрузок и администрирование |
