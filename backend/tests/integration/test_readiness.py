@@ -210,7 +210,7 @@ def test_ready_when_database_schema_and_storage_are_available(
 def test_database_outage_is_not_ready_and_recovers_without_restart(
     health: Readiness, database_url: URL, proxy: TcpProxy, storage: Path
 ) -> None:
-    url = database_url.set(host="127.0.0.1", port=proxy.port, password=DB_PASSWORD)
+    url = database_url.set(host="127.0.0.1", port=proxy.port)
     engine = build_engine(url)
     health.use(engine, storage)
     try:
@@ -224,6 +224,8 @@ def test_database_outage_is_not_ready_and_recovers_without_restart(
 
         assert_body(outage, 503, database="unavailable", schema="unknown")
         assert elapsed < 2.5
+        if database_url.password:
+            assert database_url.password not in outage.text
         assert DB_PASSWORD not in outage.text
         assert sample("nova_bi_readiness_failures_total", component="database") == failures + 1
         # Liveness не зависит от БД: процесс жив и отвечает.

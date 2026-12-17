@@ -24,7 +24,7 @@ jobs:
         ports:
           - 5432/tcp
         options: >-
-          --health-cmd "pg_isready -U nova -d nova_test"
+          --tmpfs /var/lib/postgresql/data:rw\n          --health-cmd "pg_isready -U nova -d nova_test"
           --health-interval 5s --health-timeout 4s --health-retries 15
     steps:
       - uses: actions/checkout@v4
@@ -52,7 +52,7 @@ jobs:
       - name: Verify backend on isolated PostgreSQL
         env:
           DATABASE_URL: postgresql+psycopg://nova:local_ci_only@127.0.0.1:${{ job.services.db.ports[5432] }}/nova_test
-          IMPORT_STORAGE_DIR: ${{ runner.temp }}/imports
+          PGOPTIONS: "-c jit=off"\n          IMPORT_STORAGE_DIR: ${{ runner.temp }}/imports
         run: |
           mkdir -p "$IMPORT_STORAGE_DIR"
           bash scripts/check-backend.sh
