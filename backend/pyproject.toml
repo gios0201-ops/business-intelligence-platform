@@ -1,0 +1,91 @@
+# Modified for the Nova BI demo edition. See NOTICE.
+[project]
+name = "nova-bi-backend"
+version = "0.1.0"
+description = "Nova BI backend (FastAPI)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.20.0",
+    "defusedxml>=0.7.1",
+    "fastapi>=0.141.1",
+    "openpyxl>=3.1.5",
+    "prometheus-client>=0.26.0",
+    "psycopg[binary]>=3.3.5",
+    "pydantic-settings>=2.15.0",
+    "python-multipart>=0.0.32",
+    "sqlalchemy>=2.0.52",
+    "uvicorn[standard]>=0.52.4",
+]
+
+[dependency-groups]
+dev = [
+    "detect-secrets>=1.5.0",
+    "httpx>=0.28.1",
+    "mypy>=1.15.0",
+    "pre-commit>=4.6.2",
+    "pytest>=9.1.1",
+    "pytest-cov>=7",
+    "ruff>=0.16.7",
+]
+
+[tool.uv]
+# Приложение не публикуется как пакет: устанавливаются только зависимости.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# Исходники монтируются в контейнер только для чтения — кеш pytest не пишем.
+# Незарегистрированный маркер — ошибка: опечатка не должна тихо выключать отбор тестов.
+addopts = "-p no:cacheprovider --strict-markers"
+# Слой назначается по каталогу в tests/conftest.py, вручную тесты не размечаются.
+markers = [
+    "unit: модульный тест, не требует БД (всё вне tests/integration/)",
+    "integration: интеграционный тест, требует изолированную тестовую БД (tests/integration/)",
+]
+
+# Покрытие считает только полная проверка: scripts/check-backend.sh.
+[tool.coverage.run]
+source = ["app"]
+# Покрытие строк на ядре sys.monitoring: почти без накладных расходов (+2% к времени pytest).
+# Покрытие ветвей на Python 3.12 это ядро не поддерживает (только с 3.14) и принудительно
+# включает C-трассировщик — полный прогон замедлялся в 2,26 раза (372 с → 842 с). При
+# переходе runtime на Python 3.14 достаточно добавить `branch = true`.
+core = "sysmon"
+branch = false
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+precision = 2
+# Порог без регрессии, единственное место, где он задан. Замер 17.09.2026: 89.57%
+# (5828 из 6507 строк). Точность 2 знака: иначе порог 89 срабатывал бы только ниже 88.5%.
+fail_under = 89
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+# Минимально разумный набор: ошибки, pyflakes, порядок импортов, апгрейд синтаксиса, багбир.
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Миграции содержат DDL с длинными выражениями CHECK — переносить их по строкам вредно
+# для читаемости и сверки со схемой.
+"alembic/versions/*.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI объявляет зависимости значениями по умолчанию — это не мутабельный аргумент (B008).
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path", "fastapi.Header"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_configs = true
+disable_error_code = ["import-untyped", "union-attr"]

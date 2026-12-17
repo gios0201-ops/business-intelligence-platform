@@ -1,0 +1,23 @@
+node_modules
+dist
+coverage
+.vite
+*.log
+.env
+.env.*
+# Этап 13A: данные, выгрузки и секреты не попадают в контекст сборки.
+*.xlsx
+*.xls
+*.xlsm
+*.rtf
+uploads
+storage
+runtime
+scratchpad
+screenshots
+*.diff
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx

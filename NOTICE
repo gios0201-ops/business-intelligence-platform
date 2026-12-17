@@ -1,0 +1,7 @@
+Nova BI — Business Intelligence Platform
+Based on the original BI application by Egor Kazantsev.
+Local demonstration edition, 2026. Licensed under Apache License 2.0.
+
+This edition replaces organization-specific deployment and migration tooling
+with an independent local setup, fictional reference data and synthetic records.
+The interface, access flow, documentation, examples and tests were adapted.

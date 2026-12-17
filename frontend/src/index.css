@@ -1,0 +1,32 @@
+/* Modified for the Nova BI demo edition. See NOTICE. */
+/* Общий фон и стили для отчётов Nova Industries. */
+body {
+  margin: 0;
+  background-color: #eef2f8;
+  background-image: radial-gradient(900px 500px at 96% 0%, #dcefeb, transparent);
+  background-attachment: fixed;
+}
+
+/* Денежные и числовые значения в карточках и таблицах — моноширинные цифры. */
+.bi-numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Заголовок секции Dashboard: цветная метка слева от названия группы блоков. */
+.bi-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 0;
+  font-weight: 600;
+  font-size: 15px;
+  color: #16233d;
+}
+
+.bi-section-title::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: currentColor;
+}

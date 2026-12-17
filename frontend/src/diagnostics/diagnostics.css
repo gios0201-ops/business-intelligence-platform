@@ -1,0 +1,29 @@
+body{background:#eef2f8;color:#16233d}main{max-width:1360px;padding:32px 24px}main>h1{display:none}
+.diagnostics-page{min-width:0}.diagnostics-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px}
+.diagnostics-title.ant-typography{font-size:30px;margin:0 0 8px}.diagnostics-header p{margin:0;color:#5a6a85}
+.diagnostics-actions{display:flex;align-items:flex-end;flex-direction:column;gap:8px;white-space:nowrap}
+.diagnostics-summary{margin-bottom:20px;border-left:4px solid #1d5bb8}.diagnostics-summary h2{margin:0 0 12px;font-size:19px}
+.diagnostics-summary .ant-tag{font-size:18px;line-height:28px;padding:4px 12px}
+.diagnostics-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.diagnostics-services .ant-card{min-width:0}.diagnostics-service-name{font-size:16px;font-weight:600;margin-bottom:12px}
+.diagnostics-service-status{font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px}
+.diagnostics-mail,.diagnostics-incidents{margin-bottom:20px}.diagnostics-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0}
+.diagnostics-fields dt{color:#5a6a85;font-size:14px;margin-bottom:6px}.diagnostics-fields dd{margin:0;font-size:15px;overflow-wrap:anywhere}
+.diagnostics-filters{display:grid;grid-template-columns:2fr repeat(3,minmax(130px,1fr)) 110px;gap:12px;align-items:end;margin-bottom:20px}
+.diagnostics-filter{position:relative}
+.diagnostics-filter label{display:block;font-size:14px;color:#5a6a85;margin-bottom:6px}.diagnostics-filter .ant-select{width:100%}
+.diagnostics-filter-actions{grid-column:1/-1;display:flex;gap:10px}.diagnostics-empty{text-align:center;padding:32px 16px}
+.diagnostics-empty-icon{font-size:30px;color:#2f8f5b}.diagnostics-empty h3{font-size:19px;margin:12px 0 8px}.diagnostics-empty p{margin:0;color:#5a6a85}
+.diagnostics-table{min-width:0;max-width:100%;overflow:auto;border:1px solid #dce4ef;border-radius:8px}.diagnostics-safe-table{table-layout:fixed;width:100%;min-width:1280px;background:white;font-size:14px}.diagnostics-safe-table th{background:#f3f6fb;color:#16233d;font-weight:600;white-space:nowrap}.diagnostics-safe-table th,.diagnostics-safe-table td{padding:14px 12px;border-bottom:1px solid #dce4ef;vertical-align:top}.diagnostics-safe-table tbody tr:hover{background:#f7fafd}.diagnostics-safe-table tbody tr:last-child td{border-bottom:0}.diagnostics-mail .ant-card-head-title,.diagnostics-incidents .ant-card-head-title{font-size:19px}
+.diagnostics-message{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:240px}
+.diagnostics-id{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;font-size:13px}
+.diagnostics-copy-id{display:flex;align-items:flex-start;gap:4px;max-width:160px}.diagnostics-copy-id code{flex:1;min-width:0}
+.diagnostics-copy-id button{flex-shrink:0}.diagnostics-details-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:20px}
+.diagnostics-technical pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f3f6fb;padding:14px;border-radius:8px}
+.diagnostics-mobile-row{margin-bottom:12px}.diagnostics-mobile-heading{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.diagnostics-mobile-row .diagnostics-copy-id{max-width:100%;margin:10px 0 14px}
+.diagnostics-mobile-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.diagnostics-mobile-row p{overflow-wrap:anywhere}
+.diagnostics-page .ant-tag{margin:0}.diagnostics-page button,.diagnostics-page a{margin:0}.diagnostics-page .ant-alert{margin-bottom:16px}
+.diagnostics-copy-result{margin-top:12px}.diagnostics-busy{opacity:.7}.diagnostics-drawer .ant-drawer-body{overflow-x:hidden}
+@media(max-width:1100px){.diagnostics-filters{grid-template-columns:repeat(4,minmax(0,1fr))}.diagnostics-filter:first-child{grid-column:1/-1}}
+@media(max-width:767px){main{padding:16px}.diagnostics-header{flex-direction:column;gap:16px}.diagnostics-title.ant-typography{font-size:28px}.diagnostics-actions{align-items:flex-start;flex-direction:row;flex-wrap:wrap;align-items:center;white-space:normal}.diagnostics-services,.diagnostics-fields,.diagnostics-filters{grid-template-columns:minmax(0,1fr)}.diagnostics-filter:first-child{grid-column:auto}.diagnostics-filters{gap:14px}.diagnostics-details-grid{grid-template-columns:minmax(0,1fr)}.diagnostics-drawer{max-width:100%}.diagnostics-page .ant-card-body{padding:16px}.diagnostics-filter-actions{flex-wrap:wrap}}

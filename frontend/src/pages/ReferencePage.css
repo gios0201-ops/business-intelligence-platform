@@ -1,0 +1,59 @@
+/* Ширина содержимого остаётся внутри таблицы, а не расширяет мобильную страницу. */
+.bi-reference-table {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bi-reference-table .ant-table .ant-table-cell {
+  text-align: center;
+  vertical-align: middle;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.bi-reference-table .bi-reference-value {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.bi-reference-table .ant-table .ant-typography {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+/* Симметричный отступ не смещает центр; стрелка и жирные группы сохраняют иерархию. */
+.bi-reference-item-name {
+  position: relative;
+  display: block;
+  padding-inline: 24px;
+}
+
+.bi-reference-item-mark {
+  position: absolute;
+  inset-inline-start: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.6;
+}
+
+.bi-reference-technical-name {
+  white-space: nowrap;
+}
+
+.bi-reference-controls {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bi-reference-controls .ant-segmented {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 575px) {
+  .bi-reference-controls .ant-segmented-item-label {
+    padding-inline: 8px;
+  }
+}

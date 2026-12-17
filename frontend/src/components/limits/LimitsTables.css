@@ -1,0 +1,43 @@
+/* Только таблицы лимитов: первая строка всех ячеек имеет общую базовую линию,
+   дополнительные значения и предупреждения растут вниз, а не сдвигают числа. */
+.bi-limits-table.bi-limits-table-wide .ant-table.ant-table-small .ant-table-tbody > tr > td.ant-table-cell {
+  vertical-align: top;
+  padding-block: 12px;
+  line-height: 22px;
+}
+
+.bi-limits-table .bi-limits-number {
+  font-variant-numeric: tabular-nums;
+}
+
+.bi-limits-table .ant-table-thead .ant-table-cell {
+  line-height: 22px;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.bi-limits-mobile-value {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bi-limits-table-wide .ant-table-tbody .ant-typography {
+  line-height: inherit;
+}
+
+.bi-limits-table-wide .ant-table-tbody .ant-tag {
+  box-sizing: border-box;
+  min-height: 22px;
+  line-height: 20px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.bi-limits-table-wide .ant-table-tbody .ant-btn-link {
+  height: 22px;
+  padding-block: 0;
+}

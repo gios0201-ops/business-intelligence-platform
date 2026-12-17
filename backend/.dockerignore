@@ -1,0 +1,27 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.env
+.env.*
+# Этап 13A: данные, выгрузки и секреты не попадают в контекст сборки.
+*.xlsx
+*.xls
+*.xlsm
+*.rtf
+*.log
+*.dump
+*.sql.gz
+uploads
+storage
+runtime
+scratchpad
+screenshots
+*.diff
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx

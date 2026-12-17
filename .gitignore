@@ -1,0 +1,95 @@
+# Modified for the Nova BI demo edition. See NOTICE.
+# Nova BI — .gitignore
+# Исходные данные, загрузки, runtime-данные и секреты не должны попадать в Git.
+
+
+# --- Окружение ---
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# --- Исходные материалы с персональными и внутренними данными ---
+docs/source/
+
+docs/task/*.rtf
+*.xlsx
+*.xls
+*.xlsm
+# lock-файлы Office
+~$*
+
+# --- Загрузки и runtime-данные (только в корне проекта) ---
+# Привязаны к корню, чтобы не скрывать исходный код вида frontend/src/data/ или backend/app/data/.
+/uploads/
+/runtime/
+/data/
+/storage/
+/tmp/
+/temp/
+*.dump
+*.sql.gz
+*.bak
+
+# --- Python ---
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+# Покрытие и артефакты scripts/check-backend.sh — генерируются при каждой проверке.
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+/artifacts/
+
+# --- Архивы дистрибутивов и развертывания ---
+*.zip
+*.tar.gz
+*.tgz
+*.7z
+/deploy-package/
+
+# --- Node / frontend ---
+node_modules/
+/frontend/dist-diagnostics/
+dist/
+build/
+coverage/
+
+# --- Логи ---
+*.log
+
+# --- Секреты, ключи, сертификаты ---
+secrets/
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+
+# --- Признак production checkout ---
+
+.production-checkout
+
+# --- Локальные override-файлы ---
+docker-compose.override.yml
+compose.override.yml
+*.local
+*.local.*
+
+# --- IDE и ОС ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
