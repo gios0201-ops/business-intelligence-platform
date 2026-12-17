@@ -63,12 +63,17 @@ async function dialog(): Promise<HTMLElement> {
   });
 }
 
+async function openDatePicker() {
+  // Заголовок виден ещё до загрузки периодов. Кнопка доступна только после ответа API.
+  await waitFor(() => expect(button(BUTTON)).toBeEnabled());
+  fireEvent.click(button(BUTTON));
+  return dialog();
+}
+
 async function openDialog(routes: Record<string, RouteHandler> = {}, periods = PERIODS_2026) {
   window.matchMedia = (query: string) => ({ ...narrowMatchMedia(query), matches: true });
   const fetchMock = renderPeriods(routes, { periods });
-  await screen.findByText('Дата актуализации');
-  fireEvent.click(button(BUTTON));
-  return { fetchMock, modal: await dialog() };
+  return { fetchMock, modal: await openDatePicker() };
 }
 
 async function pickMonth(modal: HTMLElement, label: string) {
@@ -213,9 +218,7 @@ describe('Установить дату актуализации (2.5J)', () => 
 
   it('390 px: кнопка и диалог помещаются без горизонтальной прокрутки', async () => {
     const fetchMock = renderPeriods();
-    await screen.findByText('Дата актуализации');
-    fireEvent.click(button(BUTTON));
-    const modal = await dialog();
+    const modal = await openDatePicker();
 
     expect(within(modal).getByLabelText('Месяцы')).toBeInTheDocument();
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
